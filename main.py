@@ -1,6 +1,7 @@
 """news-image-20261129 entry: copy the staged front page to /output/entry.png.
 
-The image (40 dated stories, 10 regions, Sunday 29 November 2026) lives in
+The image (46 dated stories, 10 regions, 12 drawn scenes, Sunday
+29 November 2026 — full-day refresh of the early-morning set) lives in
 this repository as entry.png. This program is a stdlib-only copier: it
 verifies the image byte for byte against the pinned sha256 and size, copies
 it to the output directory, and reads it back to prove the copy is exact.
@@ -18,11 +19,14 @@ import os
 import shutil
 import sys
 
-# Pinned identity of the staged image (rendered 29 Nov 2026, 40 stories).
-EXPECTED_SHA256 = "8fdd4c4cdb64b8fa18b388d72860c09917190ff78969cb7af6c4aa4ba971c3e7"
-EXPECTED_SIZE = 147097
+# Pinned identity of the staged image (refreshed 30 Nov 2026, full 29 Nov
+# day: 46 stories, 12 drawn scenes, locator map, UTC timeline).
+EXPECTED_SHA256 = "4c9a62302372ce5e48117ad6dab55a58a55bea817c00c2442c4554d0abd50bc2"
+EXPECTED_SIZE = 139012
 EXPECTED_WIDTH = 1024
 EXPECTED_HEIGHT = 1024
+EXPECTED_STORIES = 46
+EXPECTED_SCENES = 12
 MAX_BYTES = 1048576
 
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
@@ -140,8 +144,10 @@ def main():
         raise ValueError("read-back sha256 mismatch")
 
     print(
-        "copied entry.png (%d bytes, %dx%d, sha256 %s) to %s"
-        % (len(data), width, height, EXPECTED_SHA256, dest)
+        "copied entry.png (%d bytes, %dx%d, %d stories, %d drawn scenes, "
+        "sha256 %s) to %s"
+        % (len(data), width, height, EXPECTED_STORIES, EXPECTED_SCENES,
+           EXPECTED_SHA256, dest)
     )
     return 0
 
